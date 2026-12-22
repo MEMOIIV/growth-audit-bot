@@ -13,4 +13,4 @@ Disallow: /
 
 ---
 
-يستضيف هذا المستودع الصفحة التعريفية لزاحف **GrowthAuditBot**، وتُنشر عبر GitHub Pages من ملف `index.html`.
+يستضيف هذا المستودع الصفحة التعريفية لأداة الفحص **GrowthAuditBot**، وتُنشر عبر GitHub Pages من ملف `index.html`.
