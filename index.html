@@ -3,155 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GrowthAuditBot</title>
-<meta name="description" content="GrowthAuditBot crawler information page / صفحة تعريفية بأداة الفحص GrowthAuditBot">
+<title>متجرومتر | برنامج الفحص GrowthAuditBot</title>
+<meta name="description" content="GrowthAuditBot هو برنامج الفحص التابع لمتجرومتر: ما الذي يفعله، وكيف توقفه، وكيف تتواصل معنا. Matjarometer crawler information page.">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f3d33">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
   :root {
-    --bg: #fafaf9;
-    --card: #ffffff;
-    --text: #1c1917;
-    --muted: #57534e;
-    --line: #e7e5e4;
-    --accent: #0f766e;
-    --code-bg: #f5f5f4;
+    --green: #0f3d33; --lime: #b8f34a;
+    --bg: #fff; --text: #14241f; --muted: #566762; --line: #d6e0dc; --soft: #eff6f3; --link: #0f3d33;
   }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1c1917;
-      --card: #292524;
-      --text: #f5f5f4;
-      --muted: #a8a29e;
-      --line: #44403c;
-      --accent: #5eead4;
-      --code-bg: #1c1917;
-    }
+    :root { --bg: #0b1c17; --text: #eef5f2; --muted: #a3b5ae; --line: #2a443b; --soft: #13291f; --link: #b8f34a; }
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Sans", Arial, sans-serif;
-    line-height: 1.7;
-    font-size: 17px;
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 18px/1.8 "IBM Plex Sans Arabic", "Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, sans-serif;
   }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 40px; }
-  header.top {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 12px; margin-bottom: 24px;
-  }
-  .brand { font-weight: 700; font-size: 1.2rem; direction: ltr; }
-  nav.lang { display: flex; gap: 8px; }
-  nav.lang a {
-    display: inline-block; padding: 6px 14px; border: 1px solid var(--line);
-    border-radius: 999px; color: var(--text); text-decoration: none; font-size: 0.95rem;
-    background: var(--card);
-  }
-  nav.lang a:hover, nav.lang a:focus-visible { border-color: var(--accent); color: var(--accent); }
-  section.lang-block {
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-    padding: 20px 22px; margin-bottom: 24px; scroll-margin-top: 16px;
-  }
-  section.lang-block:target { border-color: var(--accent); }
-  h1 { font-size: 1.45rem; margin: 0 0 12px; line-height: 1.4; }
-  h2 { font-size: 1.1rem; margin: 24px 0 6px; color: var(--accent); }
-  p, ul { margin: 0 0 10px; }
-  ul { padding-inline-start: 22px; }
-  li { margin-bottom: 4px; }
+  .in { max-width: 760px; margin: 0 auto; padding-inline: 20px; }
+  header { background: var(--green); color: #fff; padding: 20px 0 44px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 44px; }
+  .bar img { display: block; width: 190px; height: auto; }
+  .bar a { color: #fff; padding: 10px 4px; }
+  h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.4; margin: 0 0 10px; }
+  header p { margin: 0; max-width: 60ch; }
+  h2 { font-size: 1.3rem; line-height: 1.5; margin: 40px 0 8px; }
+  p, ul { margin: 0 0 12px; }
+  ul { padding-inline-start: 24px; }
+  li { margin-bottom: 6px; }
+  .stop { background: var(--soft); border-radius: 12px; padding: 22px; margin-top: 36px; }
+  .stop h2 { margin-top: 0; }
+  .stop p:last-child { margin-bottom: 0; }
   pre {
-    direction: ltr; text-align: left; background: var(--code-bg); border: 1px solid var(--line);
-    border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 8px 0 10px;
-    font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: 0.95rem; line-height: 1.5;
+    direction: ltr; text-align: left; margin: 0 0 14px; padding: 16px; overflow-x: auto;
+    background: var(--green); color: var(--lime); border-radius: 8px;
+    font: 1rem/1.6 ui-monospace, Consolas, monospace;
   }
-  code { font-family: ui-monospace, Consolas, "Courier New", monospace; direction: ltr; unicode-bidi: isolate; }
-  a { color: var(--accent); overflow-wrap: anywhere; }
-  .ltr { direction: ltr; unicode-bidi: isolate; }
-  footer {
-    text-align: center; color: var(--muted); font-size: 0.9rem;
-    border-top: 1px solid var(--line); padding-top: 16px;
-  }
-  footer p { margin: 2px 0; }
+  code, .ltr { direction: ltr; unicode-bidi: isolate; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 0.95em; }
+  main a { color: var(--link); font-weight: 600; overflow-wrap: anywhere; }
+  :focus-visible { outline: 3px solid #1fa971; outline-offset: 3px; }
+  #en { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 44px; }
+  #en h1 { font-size: 1.7rem; }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 18px 0 36px; color: var(--muted); font-size: 0.95rem; }
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <header class="top">
-    <div class="brand">GrowthAuditBot</div>
-    <nav class="lang" aria-label="اللغة / Language">
-      <a href="#ar" hreflang="ar">العربية</a>
+<header>
+  <div class="in">
+    <div class="bar">
+      <img src="logo-on-green.svg" alt="متجرومتر" width="190" height="52">
       <a href="#en" hreflang="en" lang="en">English</a>
-    </nav>
-  </header>
+    </div>
+    <h1>هل زار برنامج الفحص متجرك؟</h1>
+    <p>لا تقلق. نحن <strong>متجرومتر</strong>، نفحص الصفحات العامة في المتاجر الإلكترونية، ونوضح المشكلات وخطوات إصلاحها. لا نغيّر شيئًا في متجرك، ويمكنك إيقافنا متى شئت.</p>
+  </div>
+</header>
 
-  <!-- Arabic -->
-  <section id="ar" class="lang-block" lang="ar" dir="rtl">
-    <h1>أداة الفحص <span class="ltr">GrowthAuditBot</span></h1>
-
-    <h2>من نحن</h2>
-    <p>
-      <span class="ltr">GrowthAuditBot</span> أداة تفحص المتاجر الإلكترونية لإعداد تقارير عن تحسين محركات البحث (SEO) وتجربة الشراء.
-      لا يُجرى الفحص إلا بطلب من صاحب التقرير.
-    </p>
-
-    <h2>ما تفعله أداة الفحص</h2>
-    <ul>
-      <li>يزور عدداً محدوداً من الصفحات العامة، بحدّ أقصى 50 صفحة في كل فحص.</li>
-      <li>يرسل طلباً واحداً في الثانية تقريباً.</li>
-      <li>يحترم ملف <code>robots.txt</code>.</li>
-      <li>لا يسجّل الدخول، ولا يرسل النماذج، ولا يشغّل السكربتات.</li>
-    </ul>
-
-    <h2>كيف تمنعه</h2>
-    <p>أضف السطرين التاليين إلى ملف <code>robots.txt</code> في موقعك:</p>
+<main class="in">
+  <section class="stop">
+    <h2>كيف توقف الفحص؟</h2>
+    <p>أضف هذين السطرين إلى ملف <code>robots.txt</code> في متجرك، وسيتوقف البرنامج عن زيارة صفحاتك في الفحوصات القادمة:</p>
 <pre>User-agent: GrowthAuditBot
 Disallow: /</pre>
-
-    <h2>للتواصل</h2>
-    <p>
-      راسلنا على:
-      <a class="ltr" href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a>
-    </p>
-    <p>نعد بالرد على كل طلب لإيقاف أدة الفحص على موقعك.</p>
+    <p>لا تستطيع تعديل الملف؟ أرسل رابط متجرك إلى <a class="ltr" href="mailto:hello@matjarometer.com">hello@matjarometer.com</a>، وسنوقف الفحص بأنفسنا ونرد عليك.</p>
   </section>
 
-  <!-- English -->
-  <section id="en" class="lang-block" lang="en" dir="ltr">
-    <h1>GrowthAuditBot crawler</h1>
+  <h2>ما الذي يفعله البرنامج؟</h2>
+  <p>يظهر في سجلات موقعك باسم <code>GrowthAuditBot</code>، وهو:</p>
+  <ul>
+    <li>يزور الصفحات العامة فقط، وبحد أقصى 50 صفحة في الفحص الواحد.</li>
+    <li>ينتظر ثانية على الأقل بين كل طلب والذي يليه، حتى لا يبطئ متجرك.</li>
+    <li>يلتزم بما يسمح به ملف <code>robots.txt</code> وما يمنعه.</li>
+  </ul>
 
-    <h2>Who we are</h2>
-    <p>
-      GrowthAuditBot is a tool that checks online stores to prepare reports on SEO and the shopping experience.
-      A check runs only when the person receiving the report requests it.
-    </p>
+  <h2>ما الذي لا يفعله؟</h2>
+  <ul>
+    <li>لا يسجّل الدخول، ولا يدخل إلى لوحة التحكم.</li>
+    <li>لا يضيف منتجات إلى السلة، ولا ينشئ طلبات.</li>
+    <li>لا يرسل النماذج، ولا يكتب تقييمات.</li>
+  </ul>
 
-    <h2>What the crawler does</h2>
+  <h2>لماذا نفحص المتاجر؟</h2>
+  <p>لإعداد تقارير عن الظهور في محركات البحث وتجربة الشراء. نفحص المتجر عندما يُطلب تقرير عنه، وقد نفحص عددًا محدودًا من المتاجر لاختبار البرنامج وتحسينه.</p>
+
+  <section id="en" lang="en" dir="ltr">
+    <h1>Did our crawler visit your store?</h1>
+    <p>We are <strong>Matjarometer</strong> (متجرومتر). We check the public pages of online stores and explain what to fix. We change nothing on your store, and you can stop us at any time.</p>
+
+    <h2>How to stop it</h2>
+    <p>Add these two lines to your store's <code>robots.txt</code>. The crawler will skip your pages in future checks:</p>
+<pre>User-agent: GrowthAuditBot
+Disallow: /</pre>
+    <p>Can't edit that file? Send your store link to <a href="mailto:hello@matjarometer.com">hello@matjarometer.com</a>. We will stop the checks ourselves and reply to you.</p>
+
+    <h2>What it does</h2>
     <ul>
-      <li>Visits a limited number of public pages: up to 50 pages per check.</li>
-      <li>Sends about one request per second.</li>
+      <li>Appears in your logs as <code>GrowthAuditBot</code>.</li>
+      <li>Visits public pages only, up to 50 per check.</li>
+      <li>Waits at least one second between requests.</li>
       <li>Respects <code>robots.txt</code>.</li>
-      <li>Does not log in, does not submit forms, and does not run scripts.</li>
     </ul>
 
-    <h2>How to block it</h2>
-    <p>Add these two lines to your site's <code>robots.txt</code>:</p>
-<pre>User-agent: GrowthAuditBot
-Disallow: /</pre>
+    <h2>What it does not do</h2>
+    <ul>
+      <li>It does not log in or open your dashboard.</li>
+      <li>It does not add to cart or place orders.</li>
+      <li>It does not submit forms or write reviews.</li>
+    </ul>
 
-    <h2>Contact</h2>
-    <p>
-      Email: <a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a>
-    </p>
-    <p>We commit to replying to every request to stop crawling your site.</p>
+    <h2>Why we check stores</h2>
+    <p>To prepare reports on search visibility and the shopping experience. We check a store when a report on it is requested, and we may check a small number of stores to test and improve the crawler.</p>
   </section>
 
-  <footer>
-    <p lang="ar" dir="rtl">صفحة تعريفية بأداة الفحص، آخر تحديث: 22 ديسمبر 2026</p>
-    <p lang="en" dir="ltr">Crawler information page. Last updated: 22 December 2026</p>
-  </footer>
-
-</div>
+  <footer>آخر تحديث: 29 ديسمبر 2026 <span lang="en" dir="ltr">(29 December 2026)</span></footer>
+</main>
 </body>
 </html>
